@@ -1,0 +1,19 @@
+1. O INNER JOIN é uma junção que traz apenas os registros que existem em ambas as tabelas cruzadas. Exemplo prático: listar quem são os alunos especificamente matriculados numa disciplina. Se o aluno não tiver disciplina ou a disciplina não tiver aluno, eles ficam de fora.
+
+2. O LEFT JOIN traz tudo que está na tabela da esquerda, independentemente de ter um vínculo na direita, enquanto o RIGHT JOIN traz tudo da tabela da direita, ignorando se existe vínculo na esquerda. Exemplo de LEFT: gerar uma lista de clientes para envio de e-mails, exibindo os pedidos deles — se alguém não comprou, o e-mail aparece igual com valor de pedido "nulo". Exemplo de RIGHT: verificar um relatório de notas emitidas, listando os clientes do lado esquerdo para identificar até as notas sem cadastro de cliente amarrado na base.
+
+3. O FULL OUTER JOIN une os dados do LEFT JOIN e do RIGHT JOIN em uma coisa só, mesmo se faltar informação num dos lados. No MySQL, ele não é nativo por uma escolha de design na otimização da ferramenta. Emulamos usando o comando UNION para mesclar e somar o resultado de um comando LEFT JOIN embaixo de um comando RIGHT JOIN.
+
+4. São consultas simples embutidas dentro de outra consulta maior que executam apenas uma vez. São excelentes para obter dados exatos que você pretende checar, como quando você precisa pegar apenas o 'ID' de maior valor de uma tabela para passar como condicional na busca inteira, sendo mais leve do que amarrar dezenas de colunas em JOIN apenas para trazer uma idêntica.
+
+5. A subconsulta simples executa apenas uma única vez antes de resolver a query de fora. A subconsulta correlacionada, no entanto, é amarrada aos dados da query de fora, o que faz com que ela execute novamente vez por vez em looping para cada linha de resposta devolvida.
+
+6. São comandos que sumarizam os dados brutos e produzem informações com base numa coluna inteira. As mais utilizadas no MySQL para cálculo abrangente são SUM (para soma), COUNT (para contagem), AVG (para média), MAX (para obter o maior valor) e MIN (para obter o menor valor).
+
+7. O GROUP BY organiza grupos ou blocos de itens baseados em colunas que dividem características idênticas. Ele serve para usar aquelas funções de agregação que comentamos onde uma contagem geral não basta. Exemplo: contar os registros não na tabela inteira, mas limitando-os e categorizando pelo tipo de produto final.
+
+8. O HAVING aplica o filtro somente após a ocorrência do trabalho total do GROUP BY. O WHERE analisa a linha bruta de forma unitária no início da query. Já com o HAVING, podemos filtrar o valor já somado, pedindo apenas as marcas que "tiveram soma faturada" maior do que 300, por exemplo.
+
+9. Primeiro cenário: ver a média salarial da empresa baseada por localização, onde os funcionários se dividem em grupos de estado (e geram um AVG). Segundo cenário: extrair no painel de fim de ano um cálculo da soma total bruta da compra de equipamentos por times setoriais do RH na empresa.
+
+10. Os JOINs interligam diferentes tabelas usando a conexão entre as chaves, sem que você precise carregar planilhas mastodônticas copiadas. Evitam duplicação porque o peso fica debaixo de sua tabela referencial e original, sendo possível atualizar as informações gerais sem corromper vendas e laudos amarrados.

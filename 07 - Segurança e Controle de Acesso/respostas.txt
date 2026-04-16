@@ -1,0 +1,19 @@
+1. O comando GRANT dá licença de acesso a um usuário, enquanto o REVOKE o cassa e retira. Você usa o GRANT quando entra um analista novo que precisa visualizar métricas, e o REVOKE quando um desenvolvedor muda de projeto e não pode mais editar a tabela de folha de pagamento.
+
+2. O princípio do menor privilégio consiste em dar ao usuário somente as permissões que ele precisa para trabalhar, e nada além disso. É vital para a segurança porque, se o cargo daquele usuário não for apagar registros e o usuário ou o sistema forem invadidos, os danos estarão completamente engessados, garantindo a defesa da estrutura mestra.
+
+3. Senhas fortes impedem ataques de força bruta, onde um script tenta chutar palavras de banco de dados milhares de vezes. Uma senha segura precisa de no mínimo doze caracteres, contendo números, símbolos, letras maiúsculas e minúsculas embaralhadas, longe de palavras do dicionário e sem ter elementos de obviedade corporativa da empresa ou data de nascimento.
+
+4. Logins espalhados acabam com as regras de auditoria corporativa. Se o setor inteiro acessa sob o nome "suporte_admin", caso alguém exclua um histórico gigante sem querer, fica impossível de rastrear e punir o verdadeiro responsável para entender a falha na cadeia de desenvolvimento.
+
+5. O risco das permissões abertas é abrir um buraco de sabotagem, vazamento de clientes ou danos de perdas enormes em cliques com WHERE incorretos de desenvolvedores não plenos. Para blindar e evitar o cenário, aplicamos revisões frequentes de perfil e liberamos permissão restritiva de tabela e limite de ações por coluna de forma regrada.
+
+6. A trava por host, impedindo o símbolo livre (%), garante que o login é negado mesmo quando o invasor tiver a senha e o nome em mãos se ele não solicitar de dentro do computador e rota da rede designada pela corporação (localhost ou IP do prédio). Isso inutiliza o ataque roubado de forma externa da web.
+
+7. O SELECT te deixa ler os rastros (usado nos perfis dos gerentes para relatórios diários de visão de lucros). O INSERT entrega a função de salvar e injetar (usado num usuário atrelado à porta do site criando os cadastros em si originais). O UPDATE é usado na retificação e na correção das colunas (para funcionários encarregados da expedição que dão as baixas e preenchem status). O DELETE apaga (deve ficar refém só de rotas administradoras diretas).
+
+8. É a avaliação focada de quem ainda tem a chave de casa, avaliando o sistema e limpando poeiras de quem perdeu necessidades antigas na empresa. A higiene de varrer a lista de log in bate cargos e remove quem saiu a tempo de barrar aborrecimentos antes de invasões antigas.
+
+9. Use grupos para separar e gerenciar papéis e nunca libere amarrações diretamente de um dev individual por preguiça nas funções completas. Implemente as trocas obrigatórias expiráveis na política de senha forte de cada sessenta dias e use o rastreio monitorado na verificação recorrente.
+
+10. No ecossistema sério, para desenvolvedores de produção amarre tudo no nível limitado de SELECT. Eles poderão avaliar lógicas lendo sem corromper nenhuma coluna oficial em andamento. Administradores sobem no padrão de detentores da escrita com UPDATE, DELETE e afins limitados aos seus IPs de máquinas da nuvem de modo monitorado contra catástrofes irretratáveis de delete em lote.

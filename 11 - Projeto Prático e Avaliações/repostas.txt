@@ -1,0 +1,13 @@
+Resoluções do Sistema Integrado
+
+1. Modelagem Lógica do Banco:
+Estruturei as tabelas independentes e conectei a matriz de negociação "pedido_produto" compondo a dependência exata N:N entre pedido e produto. Na integridade adicionei travas literais RESTRICT; assim, é negado sumariamente caso alguém corrompa o banco deletando ou rasgando clientes e produtos que já possuem ligações oficiais no cadastro de compras ativas. 
+
+2. Flexibilidade e Extração:
+A união dos cruzamentos no relacional (JOIN) frita três pernas do banco de uma vez e traz exatamente o que as secretárias pedem agrupado já no painel final (cliente, hora, descritivo do relógio e quantidade daquele relógio faturada). Nas subconsultas foquei no ranqueamento cego; isolando e somando do zero e filtrando do top 1 pra baixo apenas o nome real sem embaralhar a exibição.
+
+3. Segurança Profissional e Transações:
+Resolvendo ali o bônus proposto contra estoque negativo: isolei todo o faturamento da loja na Storage Procedure aliada com as instâncias cegas da lógica do "Transaction". O sistema prende a linha na consulta evitando choque simultâneo de carrinho alheio com FOR UPDATE e examina friamente: se não há saldo do volume exigido, lança na mesma hora o bloqueio sinalizador pro front-end parando de inserir bobagens cegas e ativa o ROLLBACK anulando a venda fictícia por completo.
+
+4. Optimização Crucial e o Motor:
+Sabiamente fugi das armadilhas de ficar botando CREATE INDEX nas chaves de identificadores únicos ID que já possuíam isso na gestação pelo próprio software da matriz. Concentrei criar nos índices periféricos largamente cruzados rotineiramente e varridos (ex: Data Exata e chave local passiva de Clientes dentro de Pedidos). O EXPLAIN agora transparece leitura direta da rota nas engrenagens (type eq_ref/ref em contrapartida a colapsos mortais de varreduras do type ALL) durante nossas análises complexas no back-end.

@@ -1,0 +1,25 @@
+Pesquisa sobre Normalização
+
+1. O que é Normalização?
+Basicamente é o processo de organizar as tabelas e colunas no banco de dados. A gente faz isso pra evitar que as informações fiquem se repetindo atoa e pra garantir que os dados não fiquem inconsistentes ou gerem erros no sistema.
+
+2. Formas Normais
+1NF: É a primeira regra. Ela diz que cada campo da tabela só pode ter um valor único e simples (nada de colocar listas ou vários telefones na mesma célula). E cada linha tem que ter uma chave primária pra identificá-la.
+
+2NF: Tem que seguir a 1NF primeiro. Essa regra diz que se a tabela tiver uma chave primária dupla, todos os outros campos têm que depender dessa chave inteira, e não de apenas uma parte dela.
+
+3NF: Tem que seguir a 2NF. Aqui, as colunas normais só podem depender da chave primária, e nunca ficar dependendo de outras colunas normais pra não gerar conflito.
+
+BCNF: É tipo uma 3NF só que um pouquinho mais rigorosa. Ela basicamente garante que se um campo define a existência do outro, esse primeiro campo tem que obrigatoriamente ser uma chave.
+
+3. Vantagens
+Ela acaba com a redundância, ou seja, a gente para de ter que salvar a mesma coisa repetida diversas vezes em vários lugares.
+E também garante a integridade do banco. Se a gente precisar atualizar ou excluir um dado do cliente por exemplo, ele muda num lugar só e já fica certinho pro resto da aplicação inteira, sem bugar relatórios ou deixar informações antigas perdidas.
+
+4. Exemplo prático de Normalização para 3NF
+Se a gente não normalizar, as coisas ficam tudo juntas numa mesma tabela repetindo informação, tipo: ID da venda, Nome do Cliente, Nome do Produto e Preco do Produto tudo na mesma linha. Se o mesmo cliente fizer 20 compras, a gente ia escrever o nome dele 20 vezes à toa.
+
+Depois de normalizar pra valer quebrando as partes, a gente separa os assuntos usando IDs pra ligar as coisas:
+Cria uma tabela de clientes só com ID do cliente e o nome e email dele.
+Cria uma tabela de produtos só com ID do produto, nome e o preço.
+Cria uma tabela de vendas pra fechar o pacote só dizendo o ID da venda, e ligando ao ID do cliente e ao ID do produto.

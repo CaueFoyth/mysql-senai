@@ -1,0 +1,24 @@
+1. O INSERT INTO é usado para adicionar novos registros em uma tabela, enquanto o UPDATE altera os dados de um ou mais registros que já existem. Use o INSERT quando estiver colocando dados do zero, e o UPDATE quando precisar corrigir ou modificar algo que já foi salvo.
+
+2. O DELETE remove registros específicos de uma tabela com base em um filtro e pode ser revertido se estiver usando transações. Já o TRUNCATE apaga todos os registros da tabela de uma vez, limpa a numeração automática e é muito mais rápido, mas não permite filtrar os dados nem ser revertido com facilidade.
+
+3. Sem usar o WHERE, o banco de dados entende que a sua intenção é aplicar a mudança ou exclusão em todos os registros da tabela ao mesmo tempo. É ele quem garante que você edite ou apague apenas o que realmente deve ser modificado.
+
+4. O ORDER BY serve para organizar e classificar os resultados da sua consulta. Você pode ordenar os dados em ordem alfabética, cronológica ou numérica, ajudando a visualizar a informação de forma estruturada.
+
+5. O DEFAULT define um preenchimento automático para uma coluna. Caso você adicione uma nova linha e não diga qual valor deve entrar nessa coluna, ele insere o padrão. Exemplo: preencher a "situação" de um cliente automaticamente como "Ativo" no momento do cadastro.
+
+6. A cláusula DISTINCT serve para eliminar duplicatas nos resultados. É muito útil quando você quer apenas ver uma lista de valores únicos. Exemplo: saber quais cargos existem na empresa sem exibir "Analista" cem vezes caso existam cem analistas.
+
+7. O GROUP BY pega todos os registros que compartilham os mesmos valores em uma coluna e os consolida em grupos, o que permite fazer cálculos. Um exemplo prático seria dar um GROUP BY por departamento na empresa e calcular a soma dos salários (SUM) para saber o gasto total em cada setor.
+
+8. Não usar índices em colunas que recebem muitos filtros no WHERE deixa as buscas mais lentas, pois o banco terá que ler a tabela inteira linha por linha (table scan) para encontrar o dado, prejudicando o desempenho de toda a aplicação.
+
+9. Operadores de comparação:
+- `=` (Igual a): verifica se os dados são idênticos.
+- `<` (Menor que): checa se o valor de um lado é menor que o do outro.
+Operadores lógicos:
+- `AND` (E): exige que duas ou mais condições informadas sejam obrigatoriamente verdadeiras para trazer a linha.
+- `OR` (OU): basta que apenas uma das condições informadas seja verdadeira para que o registro seja considerado.
+
+10. O WHERE não permite usar funções matemáticas e atua filtrando as linhas normais antes que elas sejam agrupadas. O HAVING, por sua vez, entra depois que os dados já foram agrupados (pelo GROUP BY) e permite que você filtre resultados de somas, contagens ou médias.

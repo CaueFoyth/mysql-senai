@@ -1,0 +1,27 @@
+Questões Práticas
+1. Definir essas chaves garante a consistência do banco. Impede que o usuário lance um pedido no sistema atribuído a um cliente que não existe.
+
+2. O ON DELETE CASCADE mantém os dados limpos. Se você excluir um cliente do banco, todos os pedidos associados a ele são deletados juntos automaticamente. Isso evita que pedidos fiquem perdidos (órfãos) apontando para um cliente inexistente.
+
+10. Analisando um banco genérico de uma padaria onde clientes e compras ficam na mesma linha da tabela: a melhoria seria dividir em três tabelas separadas. Uma para clientes, uma para os produtos e uma tabela intermediária "vendas" conectando os dois. Isso corta a duplicação de dados, deixa a base eficiente e impede inconsistências.
+
+Questões Teóricas
+1. O relacionamento é uma conexão estruturada entre tabelas que compartilham dados relevantes. A chave primária é a identificação única na tabela de origem. A chave estrangeira atua como ponte, recebendo o dado da primária dentro de outra tabela para uni-las.
+
+2. A chave primária é o identificador único de um registro, nunca se repete e não fica em branco. Ela é a base do banco porque sem ela os registros seriam idênticos ou indistinguíveis uns dos outros na hora de gerenciar.
+
+3. A chave estrangeira é uma coluna utilizada para criar o vínculo entre duas tabelas, fazendo com que uma puxe a regra e a referência da chave primária da outra tabela, garantindo que relações existam entre coisas concretas.
+
+4. A integridade referencial é a malha de regras que protege o banco de informações impossíveis. Na prática, evita que alguém registre a matrícula num curso que já foi removido da faculdade.
+
+5. Relacionamento 1:1 é restrito, cada lado só aceita uma conexão (um motorista, uma CNH). Relacionamento 1:N permite que um lado se conecte com muitos (uma mãe, muitos filhos). Relacionamento N:M ocorre quando muitos de um lado se conectam com muitos do outro (aluno que cursa várias matérias e matérias com vários alunos).
+
+6. O ON DELETE CASCADE apaga os dependentes sozinhos se o original sumir; deve ser usado nas relações fortes e restritas (se um post sumir, os comentários devem sumir juntos). O ON UPDATE CASCADE apenas empurra a atualização de um ID que mudou para os filhos; é útil quando a chave primária sofre modificação, impedindo a quebra do laço.
+
+7. Em um relacionamento N:M as informações colidiriam na tabela relacional de forma insustentável. A intermediária nasceu para solucionar isso. Ela pega o número de ID de um lado, o de outro e cria linhas únicas de ocorrência (Ex: na tabela "matriculados", aparece o ID_Aluno e o ID_Curso, resolvendo o problema).
+
+8. Organizar em tabelas interligadas diminui a repetição de itens. Se o preço do pão mudar, sem relacionamento mudamos em 10 mil notas fiscais. Com relacionamento, alteramos num cadastro centralizado que todas as notas consultam.
+
+9. Um banco ruim pode gerar perda e anomalias de dados: você pode tentar renomear uma marca que está espalhada numa lista desorganizada e acabar esquecendo de editar metade, fazendo a mesma marca ter "Sony" ou "So-ny" na sua base, destruindo qualquer relatório de dados.
+
+10. Em um e-commerce: usamos 1:N ligando o usuário ao histórico de notas fiscais (1 pessoa, N notas). Usamos N:M na área de tags de produtos, pois um relógio pode ter a tag 'acessórios' e 'masculino', bem como a tag 'masculino' contém relógios, sapatos e perfumes.
